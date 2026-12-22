@@ -69,7 +69,7 @@ const weeklyPlan = {
   6: ["Case Prep", "Guess Estimates", "Business Frameworks", "Pandas Practice", "TEDx / AI"]
 };
 
-const tasks = weeklyPlan[now.getDay()] || [];
+const tasks = workingToday ? (weeklyPlan[now.getDay()] || []) : [];
 
 function addText(parent, value, size, color, bold) {
   const t = parent.addText(String(value));
