@@ -1,3 +1,4 @@
+async function main() {
 const WIDGET_NAME = "MY DAILY FOCUS";
 
 // ==========================================
@@ -568,3 +569,5 @@ if (!config.runsInWidget) {
 }
 
 Script.complete();
+
+}
