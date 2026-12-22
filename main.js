@@ -245,7 +245,7 @@ function addDivider(parent) {
 
 function target(value, unit) {
   return value !== null && value > 0
-    ? \`${value} ${unit}\`
+    ? `${value} ${unit}`
     : "Not scheduled for today.";
 }
 
@@ -377,7 +377,7 @@ widget.addSpacer(3);
 
 const quoteText = addText(
   widget,
-  \`"${quote.text}"\`,
+  `"${quote.text}"`,
   11,
   C.primary,
   true
@@ -389,7 +389,7 @@ widget.addSpacer(2);
 
 addText(
   widget,
-  \`— ${quote.author}\`,
+  `— ${quote.author}`,
   9,
   C.secondary
 );
@@ -434,7 +434,7 @@ objectiveCard(
   "02",
   "Python Practice",
   pythonMinutes > 0
-    ? \`${pythonMinutes} Minutes\`
+    ? `${pythonMinutes} Minutes`
     : "Not scheduled for today.",
   C.purple
 );
@@ -510,7 +510,7 @@ if (reading) {
 
   addText(
     readingCard,
-    \`PAGE ${reading.page}\`,
+    `PAGE ${reading.page}`,
     8,
     C.purple,
     true
