@@ -6,13 +6,13 @@ async function main() {
   widget.backgroundColor = new Color("#111827");
   widget.setPadding(18, 18, 18, 18);
 
-  const heading = widget.addText("I am ChatGPT, and I am controlling this widget from here.");
+  const heading = widget.addText("I love you, Celin.");
   heading.font = Font.boldSystemFont(18);
   heading.textColor = Color.white();
 
   widget.addSpacer(8);
 
-  const status = widget.addText("Your instructions are received. Code and updates are managed through GitHub.");
+  const status = widget.addText("You are the softest part of my days, the thought that makes ordinary moments glow. If I could gather every little star and place it in your hands, it still would not say half of what my heart feels. In every quiet moment, I find another reason to love you.");
   status.font = Font.systemFont(12);
   status.textColor = new Color("#A7F3D0");
 
