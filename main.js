@@ -6,13 +6,13 @@ async function main() {
   widget.backgroundColor = new Color("#111827");
   widget.setPadding(18, 18, 18, 18);
 
-  const heading = widget.addText("AI-connected widget");
+  const heading = widget.addText("I am ChatGPT, and I am controlling this widget from here.");
   heading.font = Font.boldSystemFont(18);
   heading.textColor = Color.white();
 
   widget.addSpacer(8);
 
-  const status = widget.addText("GitHub source loaded successfully");
+  const status = widget.addText("Your instructions are received. Code and updates are managed through GitHub.");
   status.font = Font.systemFont(12);
   status.textColor = new Color("#A7F3D0");
 
