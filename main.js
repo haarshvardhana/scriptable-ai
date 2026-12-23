@@ -3,7 +3,7 @@ const WIDGET_NAME = "MY DAILY FOCUS";
 
 // Day 01 begins on 24 December 2026.
 // Add any holidays below as YYYY-MM-DD. Sundays are excluded automatically.
-const START_DATE = "2026-12-24";
+const START_DATE = "2026-12-25";
 const holidays = [
   // "2026-12-28",
 ];
@@ -91,7 +91,7 @@ function dateFromKey(value) {
 }
 
 function isWorkingDay(date) {
-  return date.getDay() !== 0 && !holidays.includes(dateKey(date));
+  return date.getDay() !== 0 && !holidays.includes(dateKey(date)) && dateKey(date) !== "2026-12-24";
 }
 
 function countWorkingDaysThrough(date) {
@@ -111,6 +111,7 @@ const todayKey = dateKey(today);
 const started = today >= dateFromKey(START_DATE);
 const sunday = today.getDay() === 0;
 const holiday = holidays.includes(todayKey);
+const examCelebration = todayKey === "2026-12-24";
 const workingToday = started && isWorkingDay(today);
 
 // On a rest day, show the day number that resumes on the next working day.
@@ -219,7 +220,7 @@ widget.addSpacer(5);
 
 addText(
   widget,
-  sunday ? "Rest. You've earned it." : (holiday ? "Take the day off." : "Own your day."),
+  examCelebration ? "You made it, sir!" : (sunday ? "Rest. You've earned it." : (holiday ? "Take the day off." : "Own your day.")),
   23,
   C.primary,
   true
@@ -229,9 +230,9 @@ widget.addSpacer(1);
 
 addText(
   widget,
-  sunday
-    ? "A little pause is part of the plan."
-    : (holiday ? "Your day counter is on pause." : "Make every hour count."),
+  examCelebration
+    ? "LAST EXAM DONE. TODAY IS YOURS."
+    : (sunday ? "A little pause is part of the plan." : (holiday ? "Your day counter is on pause." : "Make every hour count.")),
   10,
   C.secondary
 );
@@ -262,7 +263,28 @@ widget.addSpacer(5);
 // 9. DAILY OBJECTIVES OR SUNDAY REST CARD
 // ==========================================
 
-if (sunday) {
+if (examCelebration) {
+  addText(widget, "EXAM FINALE  •  24 DEC", 9, C.gold, true);
+  widget.addSpacer(6);
+
+  const celebrationCard = widget.addStack();
+  celebrationCard.layoutVertically();
+  celebrationCard.backgroundColor = new Color(C.panel);
+  celebrationCard.cornerRadius = 10;
+  celebrationCard.setPadding(12, 12, 12, 12);
+  celebrationCard.spacing = 7;
+
+  addText(celebrationCard, "Bro, you made it to the finish line!", 14, C.primary, true);
+  addText(
+    celebrationCard,
+    "Sir, this is your LAST EXAM! You must be very tired after all the work you have put in. Today, forget the targets and take proper rest. Talk to Celin bae, spend some time with mums, and enjoy having your exams finally behind you. From tomorrow, you will be back to your routine, sir, so today is absolutely worth taking off. Just one tiny reminder: do not forget your gym session and the push routine, sir. Happy exam ending! You have earned this break. ❤️",
+    10,
+    C.secondary
+  );
+  celebrationCard.addSpacer(2);
+  addText(celebrationCard, "No targets today. Rest up, sir. ❤️", 10, C.gold, true);
+
+} else if (sunday) {
   addText(widget, "SUNDAY RESET", 9, C.gold, true);
   widget.addSpacer(6);
 
