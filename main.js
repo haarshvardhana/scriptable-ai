@@ -1,46 +1,101 @@
 async function main() {
 const WIDGET_NAME = "MY DAILY FOCUS";
 
-// Start counting from 24 December 2026.
+// Day 01 begins on 24 December 2026.
+// Add any holidays below as YYYY-MM-DD. Sundays are excluded automatically.
 const START_DATE = "2026-12-24";
-
-// Add holidays here in YYYY-MM-DD format.
-// Sundays are excluded automatically and never increase the day count.
 const holidays = [
   // "2026-12-28",
 ];
 
+// ==========================================
+// 1. COLOUR PALETTE
+// ==========================================
+
 const dark = {
-  bg1: "#101526", bg2: "#1B2040", panel: "#202941",
-  primary: "#F4EAD4", secondary: "#B9BDD0", gold: "#E8C982",
-  purple: "#A99BEA", blue: "#91B9E8", muted: "#858BA4", line: "#414762"
+  bg1: "#101526",
+  bg2: "#1B2040",
+  panel: "#202941",
+  primary: "#F4EAD4",
+  secondary: "#B9BDD0",
+  gold: "#E8C982",
+  purple: "#A99BEA",
+  blue: "#91B9E8",
+  muted: "#858BA4",
+  line: "#414762"
 };
 
 const light = {
-  bg1: "#F4F1FA", bg2: "#E9E7F5", panel: "#FFFFFF",
-  primary: "#25213B", secondary: "#69647D", gold: "#9A702E",
-  purple: "#7563BA", blue: "#477BAF", muted: "#918BA3", line: "#DDD7EA"
+  bg1: "#F4F1FA",
+  bg2: "#E9E7F5",
+  panel: "#FFFFFF",
+  primary: "#25213B",
+  secondary: "#69647D",
+  gold: "#9A702E",
+  purple: "#7563BA",
+  blue: "#477BAF",
+  muted: "#918BA3",
+  line: "#DDD7EA"
 };
 
 const C = Device.isUsingDarkAppearance() ? dark : light;
 
-function key(date) {
-  return date.getFullYear() + "-" +
-    String(date.getMonth() + 1).padStart(2, "0") + "-" +
-    String(date.getDate()).padStart(2, "0");
+// ==========================================
+// 2. DAILY QUOTES
+// A new quote rotates each working day.
+// ==========================================
+
+const quotes = [
+  { text: "Stay hungry. Stay foolish.", author: "Steve Jobs" },
+  { text: "Nothing great was ever achieved without enthusiasm.", author: "Ralph Waldo Emerson" },
+  { text: "No one can make you feel inferior without your consent.", author: "Eleanor Roosevelt" },
+  { text: "Well done is better than well said.", author: "Benjamin Franklin" },
+  { text: "Great things are done by a series of small things brought together.", author: "Vincent van Gogh" },
+  { text: "It always seems impossible until it's done.", author: "Nelson Mandela" },
+  { text: "The secret of getting ahead is getting started.", author: "Mark Twain" },
+  { text: "If you get tired, learn to rest, not to quit.", author: "Banksy" },
+  { text: "Excellence is not an act, but a habit.", author: "Will Durant" },
+  { text: "The future depends on what you do today.", author: "Mahatma Gandhi" },
+  { text: "I am the greatest. I said that even before I knew I was.", author: "Muhammad Ali" },
+  { text: "Nothing will work unless you do.", author: "Maya Angelou" },
+  { text: "The way to get started is to quit talking and begin doing.", author: "Walt Disney" },
+  { text: "You miss 100% of the shots you don't take.", author: "Wayne Gretzky" },
+  { text: "Don't count the days, make the days count.", author: "Muhammad Ali" },
+  { text: "Great works are performed not by strength but by perseverance.", author: "Samuel Johnson" },
+  { text: "Quality is not an act, it is a habit.", author: "Aristotle" },
+  { text: "Action is the foundational key to all success.", author: "Pablo Picasso" },
+  { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+  { text: "Energy and persistence conquer all things.", author: "Benjamin Franklin" },
+  { text: "Do it with full passion, and work really hard towards it.", author: "Virat Kohli" },
+  { text: "Never do less well than you can do.", author: "J. R. D. Tata" },
+  { text: "Once you learn to quit, it becomes a habit.", author: "Vince Lombardi" },
+  { text: "The credit belongs to the man who is actually in the arena.", author: "Theodore Roosevelt" }
+];
+
+// ==========================================
+// 3. DATE AND WORKING-DAY COUNTER
+// Sundays and declared holidays pause the count.
+// ==========================================
+
+function dateKey(date) {
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0")
+  ].join("-");
 }
 
-function fromKey(value) {
-  const p = value.split("-").map(Number);
-  return new Date(p[0], p[1] - 1, p[2]);
+function dateFromKey(value) {
+  const parts = value.split("-").map(Number);
+  return new Date(parts[0], parts[1] - 1, parts[2]);
 }
 
 function isWorkingDay(date) {
-  return date.getDay() !== 0 && !holidays.includes(key(date));
+  return date.getDay() !== 0 && !holidays.includes(dateKey(date));
 }
 
 function countWorkingDaysThrough(date) {
-  const start = fromKey(START_DATE);
+  const start = dateFromKey(START_DATE);
   const end = new Date(date.getFullYear(), date.getMonth(), date.getDate());
   let count = 0;
 
@@ -51,27 +106,33 @@ function countWorkingDaysThrough(date) {
 }
 
 const now = new Date();
-const todayKey = key(now);
 const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-const started = today >= fromKey(START_DATE);
+const todayKey = dateKey(today);
+const started = today >= dateFromKey(START_DATE);
+const sunday = today.getDay() === 0;
+const holiday = holidays.includes(todayKey);
 const workingToday = started && isWorkingDay(today);
+
+// On a rest day, show the day number that resumes on the next working day.
 const dayNumber = started
   ? countWorkingDaysThrough(today) + (workingToday ? 0 : 1)
   : 1;
+
 const dayLabel = "DAY " + String(dayNumber).padStart(2, "0");
 
-const weeklyPlan = {
-  1: ["Case Prep", "Guess Estimates", "Analytics Frameworks", "SQL Practice", "Book Reading"],
-  2: ["Case Prep", "Guess Estimates", "Business Frameworks", "Pandas Practice", "TEDx / AI"],
-  3: ["Case Prep", "Guess Estimates", "Analytics Frameworks", "SQL Practice", "Book Reading"],
-  4: ["Case Prep", "Guess Estimates", "Business Frameworks", "Pandas Practice", "TEDx / AI"],
-  5: ["Case Prep", "Guess Estimates", "Analytics Frameworks", "SQL Practice", "Book Reading"],
-  6: ["Case Prep", "Guess Estimates", "Business Frameworks", "Pandas Practice", "TEDx / AI"]
-};
+// Day 01 = SQL + Book. Day 02 = Pandas + Future Feed.
+// The pattern advances only on working days.
+const sqlDay = dayNumber % 2 === 1;
+const practiceName = sqlDay ? "SQL Practice" : "Pandas Practice";
+const practiceTarget = sqlDay ? "6 Questions" : "6 Questions";
+const learningName = sqlDay ? "Book Reading" : "Future Feed";
+const learningTarget = sqlDay ? "1 Chapter" : "1 Video";
 
-const tasks = workingToday ? (weeklyPlan[now.getDay()] || []) : [];
+// ==========================================
+// 4. HELPER FUNCTIONS
+// ==========================================
 
-function addText(parent, value, size, color, bold) {
+function addText(parent, value, size, color, bold = false) {
   const t = parent.addText(String(value));
   t.font = bold ? Font.boldSystemFont(size) : Font.systemFont(size);
   t.textColor = new Color(color);
@@ -84,89 +145,219 @@ function addDivider(parent) {
   line.backgroundColor = new Color(C.line);
 }
 
+function objectiveCard(parent, number, title, value, accent) {
+  const card = parent.addStack();
+  card.layoutVertically();
+  card.backgroundColor = new Color(C.panel);
+  card.cornerRadius = 10;
+  card.setPadding(8, 9, 8, 9);
+  card.spacing = 4;
+  card.size = new Size(150, 58);
+
+  const heading = card.addStack();
+  heading.layoutHorizontally();
+  heading.centerAlignContent();
+
+  addText(heading, number, 9, accent, true);
+  heading.addSpacer(5);
+  const titleText = addText(heading, title, 9, C.primary, true);
+  titleText.lineLimit = 1;
+
+  const detail = addText(card, value, 10, C.secondary, true);
+  detail.lineLimit = 1;
+
+  return card;
+}
+
+function addObjectiveRow(parent, left, right) {
+  const row = parent.addStack();
+  row.layoutHorizontally();
+  row.spacing = 8;
+  objectiveCard(row, left.number, left.title, left.value, left.accent);
+  objectiveCard(row, right.number, right.title, right.value, right.accent);
+}
+
+// ==========================================
+// 5. WIDGET BACKGROUND
+// ==========================================
+
 const widget = new ListWidget();
 const gradient = new LinearGradient();
 gradient.colors = [new Color(C.bg1), new Color(C.bg2)];
 gradient.locations = [0, 1];
 widget.backgroundGradient = gradient;
-widget.setPadding(14, 15, 12, 15);
+widget.setPadding(10, 12, 8, 12);
 widget.spacing = 0;
 
+// ==========================================
+// 6. HEADER
+// ==========================================
+
 const header = widget.addStack();
+header.layoutHorizontally();
 header.centerAlignContent();
-addText(header, WIDGET_NAME, 10, C.gold, true);
+
+addText(header, "MY DAILY FOCUS", 10, C.gold, true);
 header.addSpacer();
-addText(header, now.toLocaleDateString("en-IN", {
-  weekday: "short", day: "2-digit", month: "short"
-}).toUpperCase(), 9, C.secondary, false);
 
-widget.addSpacer(10);
-
-addText(widget, workingToday ? dayLabel : (now.getDay() === 0 ? "SUNDAY RESET" : (holidays.includes(todayKey) ? "HOLIDAY" : dayLabel)), 27, C.primary, true);
-widget.addSpacer(2);
-addText(widget, workingToday ? "Show up. Do the work. Repeat." :
-  (now.getDay() === 0 ? "Rest day. Your count stays paused." :
-  (holidays.includes(todayKey) ? "Enjoy your day off. Your count stays paused." :
-  (started ? "Your plan starts tomorrow." : "Your plan begins on 24 December."))),
-  10, C.secondary, false);
-
-widget.addSpacer(12);
-addDivider(widget);
-widget.addSpacer(10);
-
-addText(widget, workingToday ? "TODAY'S PLAN" : "UP NEXT", 9, C.gold, true);
-widget.addSpacer(7);
-
-const taskNames = ["01  CASE PREP", "02  GUESS ESTIMATES", "03  FRAMEWORKS", "04  PRACTICE", "05  READING"];
-const accents = [C.gold, C.purple, C.blue, C.gold, C.purple];
-
-if (tasks.length) {
-  for (let i = 0; i < tasks.length; i++) {
-    const row = widget.addStack();
-    row.centerAlignContent();
-    const dot = row.addText("•");
-    dot.font = Font.boldSystemFont(13);
-    dot.textColor = new Color(accents[i]);
-    row.addSpacer(7);
-    const label = addText(row, taskNames[i], 9, C.secondary, true);
-    row.addSpacer();
-    const value = addText(row, tasks[i], 11, C.primary, true);
-    value.lineLimit = 1;
-    widget.addSpacer(7);
-  }
-} else {
-  const tomorrow = new Date(today);
-  do {
-    tomorrow.setDate(tomorrow.getDate() + 1);
-  } while (!isWorkingDay(tomorrow));
-  const nextTasks = weeklyPlan[tomorrow.getDay()];
-  addText(widget, "Next: " + tomorrow.toLocaleDateString("en-IN", {
-    weekday: "long", day: "2-digit", month: "short"
-  }), 11, C.primary, true);
-  widget.addSpacer(8);
-  for (let i = 0; i < nextTasks.length; i++) {
-    const row = widget.addStack();
-    row.centerAlignContent();
-    addText(row, taskNames[i], 9, C.secondary, true);
-    row.addSpacer();
-    addText(row, nextTasks[i], 11, C.primary, true);
-    widget.addSpacer(7);
-  }
-}
+addText(
+  header,
+  now.toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric"
+  }).toUpperCase(),
+  9,
+  C.secondary
+);
 
 widget.addSpacer(5);
+
+// ==========================================
+// 7. HERO
+// ==========================================
+
+addText(
+  widget,
+  sunday ? "Rest. You've earned it." : (holiday ? "Take the day off." : "Own your day."),
+  23,
+  C.primary,
+  true
+);
+
+widget.addSpacer(1);
+
+addText(
+  widget,
+  sunday
+    ? "A little pause is part of the plan."
+    : (holiday ? "Your day counter is on pause." : "Make every hour count."),
+  10,
+  C.secondary
+);
+
+widget.addSpacer(7);
+
+// ==========================================
+// 8. QUOTE
+// ==========================================
+
+addText(widget, "A THOUGHT TO REMEMBER", 8, C.gold, true);
+widget.addSpacer(3);
+
+const quoteIndex = Math.max(0, dayNumber - 1) % quotes.length;
+const quote = quotes[quoteIndex];
+
+const quoteText = addText(widget, '"' + quote.text + '"', 11, C.primary, true);
+quoteText.lineLimit = 2;
+
+widget.addSpacer(2);
+addText(widget, "— " + quote.author, 9, C.secondary);
+widget.addSpacer(7);
+
 addDivider(widget);
-widget.addSpacer(8);
+widget.addSpacer(5);
+
+// ==========================================
+// 9. DAILY OBJECTIVES OR SUNDAY REST CARD
+// ==========================================
+
+if (sunday) {
+  addText(widget, "SUNDAY RESET", 9, C.gold, true);
+  widget.addSpacer(6);
+
+  const restCard = widget.addStack();
+  restCard.layoutVertically();
+  restCard.backgroundColor = new Color(C.panel);
+  restCard.cornerRadius = 10;
+  restCard.setPadding(13, 12, 13, 12);
+  restCard.spacing = 7;
+
+  addText(restCard, "You've done a lot this week.", 14, C.primary, true);
+  addText(
+    restCard,
+    "Please rest today. Step away from the targets, take your time, and enjoy the little things. Spend some time with your girlfriend, have a proper break, and let yourself recharge. You deserve a peaceful Sunday.",
+    11,
+    C.secondary
+  );
+  restCard.addSpacer(2);
+  addText(restCard, "No targets. No guilt. Just rest.", 10, C.gold, true);
+
+} else if (holiday) {
+  addText(widget, "HOLIDAY RESET", 9, C.gold, true);
+  widget.addSpacer(6);
+
+  const holidayCard = widget.addStack();
+  holidayCard.layoutVertically();
+  holidayCard.backgroundColor = new Color(C.panel);
+  holidayCard.cornerRadius = 10;
+  holidayCard.setPadding(12, 12, 12, 12);
+  addText(holidayCard, "Enjoy your day off.", 13, C.primary, true);
+  addText(holidayCard, "Your working-day count and alternate-day rotation will resume on the next working day.", 10, C.secondary);
+
+} else if (!started) {
+  addText(widget, "STARTS TOMORROW", 9, C.gold, true);
+  widget.addSpacer(5);
+  addText(widget, "Day 01 begins on 24 December.", 12, C.primary, true);
+
+} else {
+  addText(widget, "TODAY'S OBJECTIVES  •  " + dayLabel, 9, C.gold, true);
+  widget.addSpacer(5);
+
+  addObjectiveRow(widget,
+    { number: "01", title: "Applications", value: "10 Applications", accent: C.gold },
+    { number: "02", title: "Case Study", value: "1 Case Study", accent: C.purple }
+  );
+
+  widget.addSpacer(5);
+
+  addObjectiveRow(widget,
+    { number: "03", title: "Guess Estimate", value: "1 Estimate", accent: C.blue },
+    { number: "04", title: "FO Tools", value: "Daily Practice", accent: C.gold }
+  );
+
+  widget.addSpacer(5);
+
+  addObjectiveRow(widget,
+    { number: "05", title: practiceName, value: practiceTarget, accent: C.purple },
+    { number: "06", title: learningName, value: learningTarget, accent: C.blue }
+  );
+}
+
+// ==========================================
+// 10. FOOTER
+// ==========================================
+
+widget.addSpacer(6);
+addDivider(widget);
+widget.addSpacer(4);
 
 const footer = widget.addStack();
 footer.centerAlignContent();
-addText(footer, "SUNDAYS + DECLARED HOLIDAYS DON'T COUNT", 8, C.muted, true);
+footer.addSpacer();
+
+addText(
+  footer,
+  sunday ? "REST IS PART OF THE PLAN" : "DISCIPLINE OVER MOTIVATION",
+  8,
+  C.muted,
+  true
+);
+
+footer.addSpacer();
+
+// ==========================================
+// 11. REFRESH
+// ==========================================
 
 widget.url = "scriptable:///run?scriptName=" + encodeURIComponent(WIDGET_NAME);
 widget.refreshAfterDate = new Date(Date.now() + 60 * 60 * 1000);
 
 Script.setWidget(widget);
-if (!config.runsInWidget) await widget.presentLarge();
-Script.complete();
+
+if (!config.runsInWidget) {
+  await widget.presentLarge();
 }
 
+Script.complete();
+}
