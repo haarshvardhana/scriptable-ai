@@ -276,7 +276,7 @@ if (sunday) {
   addText(restCard, "You've done a lot this week.", 14, C.primary, true);
   addText(
     restCard,
-    "Please rest today. Step away from the targets, take your time, and enjoy the little things. Spend some time with your girlfriend, have a proper break, and let yourself recharge. You deserve a peaceful Sunday.",
+    "Please rest today. Step away from the targets, take your time, and enjoy the little things. Spend some time with Celin bae & mums, have a proper break, and let yourself recharge. You deserve a peaceful Sunday.",
     11,
     C.secondary
   );
