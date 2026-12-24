@@ -253,27 +253,33 @@ addText(
 );
 
 if (importantPendings.length) {
-  const pendCard = widget.addStack();
-  pendCard.layoutVertically();
-  pendCard.backgroundColor = new Color(C.panel);
-  pendCard.cornerRadius = 10;
-  pendCard.setPadding(7, 9, 7, 9);
-  pendCard.spacing = 4;
+  widget.addSpacer(5);
+  addText(widget, "IMPORTANT PENDINGS", 8, C.gold, true);
+  widget.addSpacer(4);
 
-  addText(pendCard, "IMPORTANT PENDINGS", 8, C.gold, true);
+  function pendingMiniCard(parent, item) {
+    const card = parent.addStack();
+    card.layoutVertically();
+    card.backgroundColor = new Color(C.panel);
+    card.cornerRadius = 9;
+    card.setPadding(7, 8, 7, 8);
+    card.size = new Size(150, 42);
+    card.centerAlignContent();
+
+    const label = addText(card, item, 8, C.primary, true);
+    label.lineLimit = 2;
+  }
 
   for (let i = 0; i < importantPendings.length; i += 2) {
-    const pendRow = pendCard.addStack();
+    const pendRow = widget.addStack();
     pendRow.layoutHorizontally();
-    pendRow.spacing = 10;
-
-    const leftText = addText(pendRow, "• " + importantPendings[i], 8, C.primary, true);
-    leftText.lineLimit = 2;
+    pendRow.spacing = 7;
+    pendingMiniCard(pendRow, importantPendings[i]);
 
     if (importantPendings[i + 1]) {
-      const rightText = addText(pendRow, "• " + importantPendings[i + 1], 8, C.primary, true);
-      rightText.lineLimit = 2;
+      pendingMiniCard(pendRow, importantPendings[i + 1]);
     }
+    if (i + 2 < importantPendings.length) widget.addSpacer(5);
   }
 }
 
