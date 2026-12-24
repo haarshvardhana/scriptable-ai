@@ -218,24 +218,52 @@ widget.addSpacer(5);
 // 7. HERO
 // ==========================================
 
+// IMPORTANT PENDINGS - Muse edits only this list. Empty = hidden.
+const importantPendings = [
+  "S&P Global assessment"
+];
+
+const heroRow = widget.addStack();
+heroRow.layoutHorizontally();
+heroRow.topAlignContent();
+
+const heroLeft = heroRow.addStack();
+heroLeft.layoutVertically();
+
 addText(
-  widget,
+  heroLeft,
   examCelebration ? "You made it, sir!" : (sunday ? "Rest. You've earned it." : (holiday ? "Take the day off." : "Own your day.")),
   23,
   C.primary,
   true
 );
 
-widget.addSpacer(1);
+heroLeft.addSpacer(1);
 
 addText(
-  widget,
+  heroLeft,
   examCelebration
     ? "LAST EXAM DONE. TODAY IS YOURS."
     : (sunday ? "A little pause is part of the plan." : (holiday ? "Your day counter is on pause." : "Make every hour count.")),
   10,
   C.secondary
 );
+
+if (importantPendings.length) {
+  heroRow.addSpacer(8);
+  const pendCard = heroRow.addStack();
+  pendCard.layoutVertically();
+  pendCard.backgroundColor = new Color(C.panel);
+  pendCard.cornerRadius = 10;
+  pendCard.setPadding(8, 9, 8, 9);
+  pendCard.spacing = 3;
+  pendCard.size = new Size(132, 0);
+  addText(pendCard, "IMPORTANT PENDINGS", 8, C.gold, true);
+  importantPendings.forEach(item => {
+    const pt = addText(pendCard, "• " + item, 9, C.primary, true);
+    pt.lineLimit = 2;
+  });
+}
 
 widget.addSpacer(7);
 
@@ -347,24 +375,6 @@ if (examCelebration) {
 }
 
 
-// ==========================================
-// IMPORTANT PENDINGS
-// Muse edits only this list. Empty = hidden.
-// ==========================================
-
-const importantPendings = [
-  "S&P Global assessment"
-];
-
-if (importantPendings.length) {
-  widget.addSpacer(7);
-  addText(widget, "IMPORTANT PENDINGS", 9, C.gold, true);
-  widget.addSpacer(3);
-  importantPendings.forEach(item => {
-    const t = addText(widget, "•  " + item, 10, C.primary, true);
-    t.lineLimit = 1;
-  });
-}
 
 // ==========================================
 // 10. FOOTER
