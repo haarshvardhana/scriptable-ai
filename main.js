@@ -346,6 +346,26 @@ if (examCelebration) {
   );
 }
 
+
+// ==========================================
+// IMPORTANT PENDINGS
+// Muse edits only this list. Empty = hidden.
+// ==========================================
+
+const importantPendings = [
+  "S&P Global assessment"
+];
+
+if (importantPendings.length) {
+  widget.addSpacer(7);
+  addText(widget, "IMPORTANT PENDINGS", 9, C.gold, true);
+  widget.addSpacer(3);
+  importantPendings.forEach(item => {
+    const t = addText(widget, "•  " + item, 10, C.primary, true);
+    t.lineLimit = 1;
+  });
+}
+
 // ==========================================
 // 10. FOOTER
 // ==========================================
