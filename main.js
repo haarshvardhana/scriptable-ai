@@ -253,19 +253,28 @@ addText(
 );
 
 if (importantPendings.length) {
-  heroRow.addSpacer(8);
-  const pendCard = heroRow.addStack();
+  const pendCard = widget.addStack();
   pendCard.layoutVertically();
   pendCard.backgroundColor = new Color(C.panel);
   pendCard.cornerRadius = 10;
-  pendCard.setPadding(6, 7, 6, 7);
-  pendCard.spacing = 2;
-  pendCard.size = new Size(145, 0);
-  addText(pendCard, "IMPORTANT PENDINGS", 7, C.gold, true);
-  importantPendings.forEach(item => {
-    const pt = addText(pendCard, "• " + item, 7, C.primary, true);
-    pt.lineLimit = 2;
-  });
+  pendCard.setPadding(7, 9, 7, 9);
+  pendCard.spacing = 4;
+
+  addText(pendCard, "IMPORTANT PENDINGS", 8, C.gold, true);
+
+  for (let i = 0; i < importantPendings.length; i += 2) {
+    const pendRow = pendCard.addStack();
+    pendRow.layoutHorizontally();
+    pendRow.spacing = 10;
+
+    const leftText = addText(pendRow, "• " + importantPendings[i], 8, C.primary, true);
+    leftText.lineLimit = 2;
+
+    if (importantPendings[i + 1]) {
+      const rightText = addText(pendRow, "• " + importantPendings[i + 1], 8, C.primary, true);
+      rightText.lineLimit = 2;
+    }
+  }
 }
 
 widget.addSpacer(7);
