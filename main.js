@@ -258,12 +258,12 @@ if (importantPendings.length) {
   pendCard.layoutVertically();
   pendCard.backgroundColor = new Color(C.panel);
   pendCard.cornerRadius = 10;
-  pendCard.setPadding(8, 9, 8, 9);
-  pendCard.spacing = 3;
-  pendCard.size = new Size(132, 0);
-  addText(pendCard, "IMPORTANT PENDINGS", 8, C.gold, true);
+  pendCard.setPadding(6, 7, 6, 7);
+  pendCard.spacing = 2;
+  pendCard.size = new Size(145, 0);
+  addText(pendCard, "IMPORTANT PENDINGS", 7, C.gold, true);
   importantPendings.forEach(item => {
-    const pt = addText(pendCard, "• " + item, 9, C.primary, true);
+    const pt = addText(pendCard, "• " + item, 7, C.primary, true);
     pt.lineLimit = 2;
   });
 }
