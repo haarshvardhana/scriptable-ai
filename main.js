@@ -220,7 +220,10 @@ widget.addSpacer(5);
 
 // IMPORTANT PENDINGS - Muse edits only this list. Empty = hidden.
 const importantPendings = [
-  "S&P Global assessment"
+  "S&P Global assessment",
+  "Portfolio website design planning",
+  "FT Balancer: quantifiable result tracker",
+  "Assortment updation"
 ];
 
 const heroRow = widget.addStack();
